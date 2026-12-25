@@ -1,0 +1,500 @@
+% An inequality for polynomials with separated real zeros. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An inequality for polynomials with separated real zeros}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.2in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\RR}{\mathbb R}
+\newcommand{\mesh}{\operatorname{mesh}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title{An inequality for polynomials with separated real zeros}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{26C10, 26D05, 30C15, 33B15, 39A70}
+\keywords{hyperbolic polynomials, real zeros, mesh, Laguerre inequality, finite differences, gamma function}
+
+\begin{document}
+
+\begin{abstract}
+Let $p$ be a real polynomial with only real zeros, any two of them at distance at least $M$, and let
+$F_{\lambda,\delta}(p,x)=p(x-\lambda)p(x+\lambda)-p(x-\delta)p(x+\delta)$. In the first version of a preprint of 2012,
+Br\"and\'en, Krasikov and Shapiro conjectured that $F_{\lambda+\gamma,\delta+\gamma}(p,x)\ge F_{\lambda,\delta}(p,x)$ for all
+real $x$ if $0\le\lambda\le\delta$, $\gamma\ge0$ and $M\ge2(\lambda+\delta+\gamma)$. In the simplest case this says that
+$p(x)^2-p(x-1)p(x+1)\le p(x-1)p(x+1)-p(x-2)p(x+2)$ if the distances are at least $4$. We prove the conjecture and show that the
+bound for $M$ cannot be lowered for any $\lambda<\delta$ and $\gamma>0$. An equivalent form is that the function
+$P(s)=p(x-s)p(x+s)$ satisfies $P'(u)\ge P'(v)$ for $0\le u\le v$ and $u+v\le M/2$. In particular, $P$ is concave for
+$|s|\le M/4$, which means that $p(a)p''(b)+p''(a)p(b)\le2p'(a)p'(b)$ for $|a-b|\le M/2$. For $a=b$ this is the Laguerre
+inequality. In the proof the zeros are moved towards $x$ until they form an arithmetic progression. Then $P$ is a cosine minus
+a constant, times four gamma functions, and the claim follows because a quotient of two explicit series is monotone.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{An example}
+
+The zeros of the polynomial $p(x)=x^3-16x$ are $-4$, $0$ and $4$. At $x=2$ we have
+\[
+  p(2)^2=576,\qquad p(1)p(3)=315,\qquad p(0)p(4)=0 .
+\]
+So the product $p(2-s)p(2+s)$ falls by $261$ between $s=0$ and $s=1$, and by $315$ between $s=1$ and $s=2$. We shall prove that
+the second step is never smaller than the first one if the zeros are far enough from each other: if a real polynomial $p$ has only
+real zeros, and any two of them have distance at least $4$, then
+\begin{equation}\label{eq:simple}
+  p(x)^2-p(x-1)p(x+1)\;\le\;p(x-1)p(x+1)-p(x-2)p(x+2)\qquad\text{for all real }x.
+\end{equation}
+For zeros that are closer together this can be wrong. The zeros of $p(x)=x^3-9x$ are $-3$, $0$ and $3$, and for $x=\frac32$ the
+three products are $102.5\dots$, $30.0\dots$ and $49.7\dots$. The product first falls and then grows, so the left side of
+\eqref{eq:simple} is positive and the right side is negative. Figure~\ref{fig:example} shows both cases.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=2.3cm,y=0.0072cm]
+  \draw[->] (0,0) -- (2.45,0) node[right] {$s$};
+  \draw[->] (0,0) -- (0,650) node[above] {$p(2-s)p(2+s)$};
+  \draw[thick] plot[smooth] coordinates {(0.00,576.000) (0.10,572.964) (0.20,563.910) (0.30,548.996) (0.40,528.482) (0.50,502.734)
+    (0.60,472.216) (0.70,437.487) (0.80,399.200) (0.90,358.097) (1.00,315.000) (1.10,270.809) (1.20,226.492) (1.30,183.082)
+    (1.40,141.661) (1.50,103.359) (1.60,69.341) (1.70,40.795) (1.80,18.922) (1.90,4.927) (2.00,0.000)};
+  \draw[dashed] (0,576) -- (1.12,576);
+  \draw[dashed] (0,315) -- (2.12,315);
+  \draw[<->] (1.08,576) -- (1.08,315) node[midway,right] {$261$};
+  \draw[<->] (2.08,315) -- (2.08,0) node[midway,right] {$315$};
+  \draw (1,8) -- (1,-8) node[below] {$1$};
+  \draw (2,8) -- (2,-8) node[below] {$2$};
+  \node[below] at (0,-8) {$0$};
+  \node[below] at (1.15,-75) {$p(x)=x^3-16x$, $x=2$};
+\end{tikzpicture}
+\qquad
+\begin{tikzpicture}[x=2.3cm,y=0.0405cm]
+  \draw[->] (0,0) -- (2.45,0) node[right] {$s$};
+  \draw[->] (0,0) -- (0,115.6) node[above] {$p(\frac32-s)p(\frac32+s)$};
+  \draw[thick] plot[smooth] coordinates {(0.00,102.516) (0.10,101.556) (0.20,98.708) (0.30,94.058) (0.40,87.755) (0.50,80.000)
+    (0.60,71.049) (0.70,61.209) (0.80,50.831) (0.90,40.311) (1.00,30.078) (1.10,20.594) (1.20,12.341) (1.30,5.820) (1.40,1.538)
+    (1.50,0.000) (1.60,1.700) (1.70,7.111) (1.80,16.672) (1.90,30.777) (2.00,49.766)};
+  \draw[dashed] (0,102.516) -- (1.12,102.516);
+  \draw[dashed] (0,30.078) -- (2.12,30.078);
+  \draw[<->] (1.08,102.516) -- (1.08,30.078) node[midway,right] {$72.4$};
+  \draw[<->] (2.08,30.078) -- (2.08,49.766) node[midway,right] {$-19.7$};
+  \draw (1,1.4) -- (1,-1.4) node[below] {$1$};
+  \draw (2,1.4) -- (2,-1.4) node[below] {$2$};
+  \node[below] at (0,-1.4) {$0$};
+  \node[below] at (1.15,-13.3) {$p(x)=x^3-9x$, $x=\frac32$};
+\end{tikzpicture}
+\caption{The product $p(x-s)p(x+s)$ for zeros at distance $4$ (left) and $3$ (right). The numbers at the arrows are the two sides
+of \eqref{eq:simple}.}
+\label{fig:example}
+\end{figure}
+
+\subsection{The conjecture}
+
+We call a real polynomial \emph{hyperbolic} if it is not identically zero and has only real zeros. Its \emph{mesh}, written
+$\mesh(p)$, is the smallest distance between two of its zeros, counted with multiplicity. So the mesh is $0$ if there is a multiple
+zero, and it is $\infty$ if the degree is at most $1$. For real numbers $\lambda$ and $\delta$ let
+\[
+  F_{\lambda,\delta}(p,x)=p(x-\lambda)p(x+\lambda)-p(x-\delta)p(x+\delta).
+\]
+
+\begin{conjecture}[Br\"and\'en, Krasikov and Shapiro {\cite[Section 5, Conjecture 3]{BKS1}}]\label{conj}
+Let $\lambda,\delta,\gamma\ge0$ with $\lambda\le\delta$, and let $p$ be a hyperbolic polynomial with
+$\mesh(p)\ge2(\lambda+\delta+\gamma)$. Then $F_{\lambda+\gamma,\delta+\gamma}(p,x)\ge F_{\lambda,\delta}(p,x)$ for all real $x$.
+\end{conjecture}
+
+The inequality \eqref{eq:simple} is the case $\lambda=0$, $\delta=\gamma=1$, which is written out in \cite{BKS1} as well. The
+conjecture is in the first version of the preprint, of April 2012. There it is meant to extend Theorem 6, which says that
+$F_{\lambda,\delta}(p,x)\ge0$ if $0\le\lambda<\delta$ and $\mesh(p)^2\ge2(\lambda^2+\delta^2)$. The second version of June 2013
+and the printed article \cite{BKS} contain neither the theorem nor the conjecture. The authors' comment on the second version says that the material on
+generalized Laguerre inequalities was removed. We found no later work on the conjecture.
+
+The classical Laguerre inequality says that $p'(x)^2-p(x)p''(x)\ge0$ for every hyperbolic polynomial $p$ and all real $x$. That it can be
+sharpened if the distances of the zeros are known is an older idea. Dilcher and Stolarsky \cite{DS} proved in 1991 that all zeros
+of $p'^2-pp''$ have an imaginary part of absolute value at least $\frac{\sqrt3}4\mesh(p)$ (quoted from the review in zbMATH).
+Krasikov \cite{Kr} found a family of discrete analogues. The first one is $p(x)^2\ge p(x-1)p(x+1)$ for $\mesh(p)\ge\sqrt2$, and in
+general
+\[
+  \sum_{j=-m}^m(-1)^j\,\frac{p(x-j)p(x+j)}{(m-j)!\,(m+j)!}\ge0\qquad\text{if }\mesh(p)\ge\sqrt{4-\tfrac6{m+2}} .
+\]
+Other discrete analogues are due to Chasse and Csordas \cite{CC}. The main subject of \cite{BKS} is another one, the linear
+difference operators that preserve the set of hyperbolic polynomials with mesh at least $1$. The printed article has three other
+conjectures. The second and the third were proved by Leake and Ryder \cite{LR}. The first one was disproved as stated, and
+proved for sequences with infinitely many nonzero terms, by Long \cite{Lo} in December 2026.
+
+\subsection{The results}
+
+\begin{theorem}\label{thm:main}
+Conjecture~\ref{conj} is true. The inequality is strict if $p$ is not constant, $\lambda<\delta$ and $\gamma>0$.
+\end{theorem}
+
+In the remaining cases both sides are equal. The bound for the mesh is the best possible one for all $\lambda<\delta$ and
+$\gamma>0$:
+
+\begin{theorem}\label{thm:sharp}
+Let $0\le\lambda<\delta$ and $\gamma>0$, and let $\lambda+\delta+\gamma\le M<2(\lambda+\delta+\gamma)$. Then for every real $x$
+there is a hyperbolic polynomial $p$ with $\mesh(p)=M$ and $F_{\lambda+\gamma,\delta+\gamma}(p,x)<F_{\lambda,\delta}(p,x)$.
+\end{theorem}
+
+Theorem~\ref{thm:main} follows from a statement about the derivative of the function $s\mapsto p(x-s)p(x+s)$.
+
+\begin{theorem}\label{thm:derivative}
+Let $p$ be a hyperbolic polynomial and $0<M\le\mesh(p)$, let $x$ be a real number, and let $P(s)=p(x-s)p(x+s)$. Then
+\begin{equation}\label{eq:derivative}
+  P'(u)\ge P'(v)\qquad\text{whenever }0\le u\le v\text{ and }u+v\le\tfrac M2 .
+\end{equation}
+If $p$ is not constant, the inequality is strict for $0<u<v$.
+\end{theorem}
+
+The function $P$ is even, so $P'(0)=0$. With $v\le\frac M4$ in \eqref{eq:derivative} we see that $P'$ is non-increasing on
+$[0,\frac M4]$, and then also on $[-\frac M4,\frac M4]$. With $u=0$ we get $P'(v)\le0$ for $v\le\frac M2$. The second derivative of
+$P$ is $p''(x-s)p(x+s)-2p'(x-s)p'(x+s)+p(x-s)p''(x+s)$. This gives the following extension of the Laguerre inequality, which is the
+case $a=b$.
+
+\begin{corollary}\label{cor:concave}
+Let $p$, $M$, $x$ and $P$ be as in Theorem~\ref{thm:derivative}. Then $P$ is concave on $[-\frac M4,\frac M4]$ and non-increasing on
+$[0,\frac M2]$. In other words, for all real $a$ and $b$ with $|a-b|\le\frac M2$ we have
+\begin{equation}\label{eq:twopoint}
+  p(a)p''(b)+p''(a)p(b)\le2\,p'(a)p'(b).
+\end{equation}
+\end{corollary}
+
+The number $\frac M2$ in this corollary cannot be replaced by a larger multiple of $M$, see Section~\ref{sec:sharp}.
+
+\subsection{The idea of the proof}
+
+For fixed $x$ the product $P(s)$ is, up to a positive factor, the product of $y^2-s^2$ over the distances $y$ of the zeros from $x$,
+so it is linear in every $y^2$. By induction on the number of zeros, the difference $P'(u)-P'(v)$ can only get smaller if one zero is
+moved towards $x$ and the other zeros stay where they are. Hence we can push the zeros together until they form an arithmetic
+progression with difference $M$ that has $x$ in its convex hull. For such zeros $P(s)$ is the function $\cos(2\pi s/M)$ minus a
+constant, multiplied by four gamma functions. The limit case of infinitely many zeros is the cosine alone, for which equality holds
+if $u+v=\frac M2$, and for finitely many zeros the gamma functions help, because they are increasing in $s$ and a quotient of two
+explicit series is monotone.
+
+\section{From derivatives to differences}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} from Theorem~\ref{thm:derivative}]
+If $\gamma=0$, or $\lambda=\delta$, or $p$ is constant, both sides of the inequality are equal. In all other cases let
+$M=2(\lambda+\delta+\gamma)$, $\varepsilon=\delta-\lambda>0$ and $m=\min(\gamma,\varepsilon)>0$. By the definition of $F$,
+\begin{align}
+  F_{\lambda+\gamma,\delta+\gamma}(p,x)-F_{\lambda,\delta}(p,x)
+  &=P(\lambda+\gamma)+P(\lambda+\varepsilon)-P(\lambda)-P(\lambda+\gamma+\varepsilon)\notag\\
+  &=\int_0^m\bigl(P'(\lambda+r)-P'(\lambda+\gamma+\varepsilon-r)\bigr)\,dr. \label{eq:integral}
+\end{align}
+For the last equation note that $\{\lambda+\gamma,\lambda+\varepsilon\}$ consists of $\lambda+m$ and
+$\lambda+\gamma+\varepsilon-m$. Let $0<r<m$, $u=\lambda+r$ and $v=\lambda+\gamma+\varepsilon-r$. Then $0<u<v$, because
+$2r<2m\le\gamma+\varepsilon$, and $u+v=2\lambda+\gamma+\varepsilon=\lambda+\delta+\gamma=\frac M2$. By Theorem~\ref{thm:derivative}
+the integrand is positive.
+\end{proof}
+
+Conversely, Theorem~\ref{thm:main} gives \eqref{eq:derivative} back. For $u\le v$ and small $\gamma>0$ it says that
+$P(u+\gamma)-P(u)\ge P(v+\gamma)-P(v)$ if $2(u+v+\gamma)\le\mesh(p)$. Divide by $\gamma$ and let $\gamma\to0$.
+
+\section{Moving the zeros}\label{sec:move}
+
+In this section we reduce Theorem~\ref{thm:derivative} to zeros in arithmetic progression. For a finite set $X$ of real numbers let
+\[
+  P_X(s)=\prod_{y\in X}(y^2-s^2),\qquad P_\emptyset=1.
+\]
+We call $X$ \emph{separated} if any two of its elements have distance at least $1$.
+
+\begin{proposition}\label{prop:sets}
+Let $0\le u<v$ and $u+v=\frac12$. Then $P_X'(u)\ge P_X'(v)$ for every separated set $X$. If $u>0$ and $X$ is not empty, the inequality
+is strict.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:derivative} from Proposition~\ref{prop:sets}]
+For $u=v$ and for constant $p$ there is nothing to prove. Let $0\le u<v$ and $u+v\le\frac M2$. The number $M_0=2(u+v)$ satisfies
+$0<M_0\le M\le\mesh(p)$. Let $n\ge1$ be the degree of $p$ and $c$ its leading coefficient, and let $X$ be the set of the numbers
+$(z-x)/M_0$, where $z$ runs through the zeros of $p$. The zeros are simple, since $\mesh(p)>0$. So $X$ has $n$ elements, and it is separated. We have
+\[
+  P(M_0s)=c^2\prod_z(x-M_0s-z)(x+M_0s-z)=c^2\prod_z\bigl((z-x)^2-M_0^2s^2\bigr)=c^2M_0^{2n}P_X(s).
+\]
+Hence the claim for $P$, $u$ and $v$ is the claim for $P_X$, $u/M_0$ and $v/M_0$, and $u/M_0+v/M_0=\frac12$.
+\end{proof}
+
+From now on let $u$ and $v$ be fixed, $0\le u<v$, $u+v=\frac12$, and let $\Lambda(f)=f'(u)-f'(v)$ for polynomials $f$. This is a
+linear functional, and $\Lambda(1)=0$. The next section contains the proof of the following special case.
+
+\begin{lemma}\label{lem:consecutive}
+Let $n\ge1$ be an integer and $q$ a real number with $q\le0\le q+n-1$, and let $Y=\{q,q+1,\dots,q+n-1\}$. Then
+$\Lambda(P_Y)\ge0$, and $\Lambda(P_Y)>0$ if $u>0$.
+\end{lemma}
+
+\begin{proof}[Proof of Proposition~\ref{prop:sets} from Lemma~\ref{lem:consecutive}]
+We use induction on the number $n$ of elements of $X$. For $n=0$ we have $\Lambda(P_X)=\Lambda(1)=0$. Let $n\ge1$, and suppose that
+$\Lambda(P_Z)\ge0$ for all separated sets $Z$ with $n-1$ elements. Then the following holds.
+\begin{equation}\label{eq:replace}
+\begin{gathered}
+  \text{Let $y\in X$ and $|y^*|\le|y|$, and let $X^*=(X\setminus\{y\})\cup\{y^*\}$ be a separated set}\\
+  \text{with $n$ elements again. Then $\Lambda(P_{X^*})\le\Lambda(P_X)$.}
+\end{gathered}
+\end{equation}
+Indeed, with $Z=X\setminus\{y\}$ we have $P_X=(y^2-s^2)P_Z$ and $P_{X^*}=(y^{*2}-s^2)P_Z$, and so
+$\Lambda(P_X)-\Lambda(P_{X^*})=(y^2-y^{*2})\,\Lambda(P_Z)\ge0$.
+
+Let $x_1<x_2<\dots<x_n$ be the elements of $X$, and let $x_m$ be one with the smallest absolute value. Since $P_X=P_{-X}$, we may
+assume that $x_m\ge0$. If $m>1$, then $x_{m-1}<0$, because otherwise $|x_{m-1}|<|x_m|$, and hence $x_{m-1}\le-x_m$. We now change $X$
+in three steps. We keep the names of the points, and all replacements are of the kind \eqref{eq:replace}.
+
+\emph{Step 1.} If $m=1$, or if $m>1$ and $x_m\ge1$, we replace $x_m$ by $0$. The points to the right of $x_m$ are at least
+$x_m+1\ge1$, and for $m>1$ the points to the left are at most $-x_m\le-1$. So the new set is separated. After this step we have
+$0\le x_m<1$, and $x_m=0$ if $m=1$.
+
+\emph{Step 2.} We replace $x_{m+1},x_{m+2},\dots,x_n$, one after the other, by $x_m+1,x_m+2,\dots,x_m+n-m$. When it is the turn of
+$x_{m+i}$, this point is at least $x_m+i>0$, the point to the left of it has already been moved to $x_m+i-1$, and the point to the right of it, if there is one, is
+at least $x_m+i+1$.
+
+\emph{Step 3.} In the same way we replace $x_{m-1},x_{m-2},\dots,x_1$, one after the other, by $x_m-1,x_m-2,\dots,x_m-(m-1)$. Here
+$x_{m-i}\le x_m-i<0$, so $|x_m-i|\le|x_{m-i}|$.
+
+The result is the set $Y=\{q,q+1,\dots,q+n-1\}$ with $q=x_m-(m-1)$. We have $q\le0$, because $x_m=0$ if $m=1$ and $x_m<1$ if $m>1$,
+and $q+n-1=x_m+n-m\ge0$. By \eqref{eq:replace}, $\Lambda(P_X)\ge\Lambda(P_Y)$, and the claim follows from
+Lemma~\ref{lem:consecutive}.
+\end{proof}
+
+\begin{remark}\label{rem:functional}
+The reduction uses only that $\Lambda$ is linear and that $\Lambda(1)\ge0$. So for every linear functional $\Lambda$ on the real
+polynomials with $\Lambda(1)\ge0$, the inequality $\Lambda(P_X)\ge0$ holds for all separated sets $X$ if and only if it holds for the
+sets $Y$ in Lemma~\ref{lem:consecutive}.
+\end{remark}
+
+\section{Zeros in arithmetic progression}\label{sec:progression}
+
+In this section we prove Lemma~\ref{lem:consecutive}. Let $A=q+n$ and $B=1-q$. Then $A\ge1$ and $B\ge1$. For $|s|<1$ let
+\[
+  G(s)=\Gamma(A+s)\,\Gamma(A-s)\,\Gamma(B+s)\,\Gamma(B-s).
+\]
+
+\subsection*{A formula for the product}
+We claim that
+\begin{equation}\label{eq:gamma}
+  2\pi^2P_Y(s)=(\cos2\pi s-\kappa)\,G(s),\qquad\kappa=\cos2\pi q,\quad|s|<1.
+\end{equation}
+By the functional equation of the gamma function,
+\[
+  P_Y(s)=\prod_{k=0}^{n-1}(q+k+s)(q+k-s)=\frac{\Gamma(A+s)\,\Gamma(A-s)}{\Gamma(q+s)\,\Gamma(q-s)},
+\]
+and $1/\Gamma(q\pm s)=\pi^{-1}\sin(\pi(q\pm s))\,\Gamma(B\mp s)$ by the reflection formula. The product of the two sines is
+$\frac12(\cos2\pi s-\cos2\pi q)$. This proves \eqref{eq:gamma}. If $q+s$ or $q-s$ is a pole of the gamma function, read
+$1/\Gamma$ as $0$.
+
+\subsection*{Two series}
+For $c\ge\frac12$ and $0\le x<\frac14$ let
+\[
+  f(c,x)=\sum_{j=0}^\infty\frac1{(c+j)^2-x}.
+\]
+From $\Gamma'/\Gamma(c+s)-\Gamma'/\Gamma(c-s)=\sum_{j\ge0}\bigl(\frac1{c+j-s}-\frac1{c+j+s}\bigr)$ we get
+\begin{equation}\label{eq:logG}
+  L(s):=\frac{G'(s)}{G(s)}=\sum_{j=0}^\infty\Bigl(\frac{2s}{(A+j)^2-s^2}+\frac{2s}{(B+j)^2-s^2}\Bigr)
+  =2s\bigl(f(A,s^2)+f(B,s^2)\bigr)\qquad(0\le s<\tfrac12).
+\end{equation}
+The first sum also gives $L(s)$ for $s=\frac12$. All its terms are $0$ for $s=0$, positive for $s>0$, and increasing in $s$. Hence
+on $[0,\frac12]$ the function $G$ is positive and strictly increasing, and $G'=GL$ is non-negative and strictly increasing as
+well. The partial fractions of the tangent are
+\begin{equation}\label{eq:tan}
+  \pi\tan\pi s=\sum_{j=0}^\infty\frac{2s}{(j+\frac12)^2-s^2}=2s\,f(\tfrac12,s^2)\qquad(0\le s<\tfrac12).
+\end{equation}
+
+\begin{lemma}\label{lem:quotient}
+Let $c>\frac12$. Then $\rho_c(x)=f(c,x)/f(\frac12,x)$ satisfies $0<\rho_c(x)<1$ and is strictly decreasing on $[0,\frac14)$.
+\end{lemma}
+
+\begin{proof}
+Let $a_j=1/((\frac12+j)^2-x)$, $b_j=1/((c+j)^2-x)$ and $r_j=b_j/a_j$ for $j\ge0$. Then $0<b_j<a_j$, which gives $0<\rho_c<1$ and
+$0<r_j<1$. The numbers $a_j$ decrease with $j$. The numbers $r_j$ increase with $j$: with $e=c-\frac12>0$ and $t=c+j$ we have
+\[
+  1-r_j=\frac{(c+j)^2-(\frac12+j)^2}{(c+j)^2-x}=\frac{e(2t-e)}{t^2-x},\qquad
+  \frac{\partial}{\partial t}\,\frac{2t-e}{t^2-x}=-\frac{2\,(t(t-e)+x)}{(t^2-x)^2}<0,
+\]
+because $t>e$ and $x\ge0$. The derivatives of $a_j$ and $b_j$ with respect to $x$ are $a_j^2$ and $b_j^2$, and the series may be
+differentiated term by term. So $\rho_c'(x)$ has the sign of
+\begin{align*}
+  \sum_jb_j^2\sum_ia_i-\sum_jb_j\sum_ia_i^2
+  &=\sum_jr_j^2a_j^2\sum_ia_i-\sum_jr_ja_j\sum_ia_i^2\\
+  &<\sum_{i,j}\bigl(r_ja_j^2a_i-r_ja_ja_i^2\bigr)=\frac12\sum_{i,j}a_ia_j(r_j-r_i)(a_j-a_i)\le0. \qedhere
+\end{align*}
+\end{proof}
+
+For $0<s<\frac12$ let $K(s)=2\pi G(s)-\cot(\pi s)\,G'(s)$. By \eqref{eq:logG} and \eqref{eq:tan},
+\[
+  K(s)=G(s)\Bigl(2\pi-\frac{\pi L(s)}{\pi\tan\pi s}\Bigr)=\pi\,G(s)\bigl(2-\rho_A(s^2)-\rho_B(s^2)\bigr).
+\]
+Both factors on the right are positive and strictly increasing, by Lemma~\ref{lem:quotient} with $c=A$ and $c=B$. Hence $K$ is
+strictly increasing on $(0,\frac12)$.
+
+\subsection*{The end of the proof}
+Let $\Phi(s)=2\pi^2P_Y(s)$. By \eqref{eq:gamma}, $\Phi'(s)=-2\pi\sin(2\pi s)\,G(s)+(\cos2\pi s-\kappa)\,G'(s)$. Since
+$u=\frac12-v$, we have $\sin2\pi u=\sin2\pi v$ and $\cos2\pi u=-\cos2\pi v$. This gives
+\begin{align*}
+  \Phi'(u)-\Phi'(v)
+  &=2\pi\sin(2\pi v)\,\bigl(G(v)-G(u)\bigr)-\cos(2\pi v)\,\bigl(G'(u)+G'(v)\bigr)+\kappa\,\bigl(G'(v)-G'(u)\bigr)\\
+  &\ge2\pi\sin(2\pi v)\,\bigl(G(v)-G(u)\bigr)-(1+\cos2\pi v)\,G'(v)+(1-\cos2\pi v)\,G'(u),
+\end{align*}
+because $\kappa\ge-1$ and $G'(v)\ge G'(u)$. If $u=0$ and $v=\frac12$, the last line is $2G'(0)=0$. If $u>0$, then $v<\frac12$, and we
+use $1+\cos2\pi v=\sin(2\pi v)\cot(\pi v)$ and $1-\cos2\pi v=\sin(2\pi v)\tan(\pi v)=\sin(2\pi v)\cot(\pi u)$. The last line becomes
+\[
+  \sin(2\pi v)\,\bigl(K(v)-K(u)\bigr),
+\]
+which is positive because $0<u<v<\frac12$. This proves Lemma~\ref{lem:consecutive}, and with it Theorems~\ref{thm:main}
+and~\ref{thm:derivative}. For $u=0$ and $v=\frac12$ equality is possible: the set $Y=\{-\frac12,\frac12\}$ has
+$P_Y(s)=(\frac14-s^2)^2$ and $P_Y'(0)=P_Y'(\frac12)=0$.
+
+\section{The bound for the mesh}\label{sec:sharp}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+Let $S(x)=\sin(\pi x/M)$. From $S(x-s)S(x+s)=S(x)^2-S(s)^2$ one gets
+\begin{equation}\label{eq:sine}
+  F_{\lambda+\gamma,\delta+\gamma}(S,x)-F_{\lambda,\delta}(S,x)
+  =2\cos\frac{\pi(\lambda+\delta+\gamma)}M\,\sin\frac{\pi\gamma}M\,\sin\frac{\pi(\delta-\lambda)}M ,
+\end{equation}
+as in \cite{BKS1}. The first factor is negative, because $\frac\pi2<\pi(\lambda+\delta+\gamma)/M\le\pi$. The other two are positive,
+because $\delta>0$ and $\gamma>0$ and so $0<\gamma<M$ and $0<\delta-\lambda<M$. Now let
+\[
+  p_N(x)=\frac{\pi x}M\prod_{k=1}^N\Bigl(1-\frac{x^2}{k^2M^2}\Bigr).
+\]
+These are hyperbolic polynomials with mesh $M$, and for $N\to\infty$ they converge to $S$, uniformly on compact subsets of the complex plane. So for every given
+$x$ the polynomial $p_N$ has the required property if $N$ is large.
+\end{proof}
+
+For $M=2(\lambda+\delta+\gamma)$ the difference \eqref{eq:sine} is $0$ for every $x$. So the sine is an extremal function of infinite
+degree, as Br\"and\'en, Krasikov and Shapiro suspected. The same polynomials show that the bound $\frac M2$ in \eqref{eq:derivative}
+and in Corollary~\ref{cor:concave} is the best possible one: for $p=S$ we have $P(s)=S(x)^2-\frac12+\frac12\cos(2\pi s/M)$, and the
+second derivative of this function is positive for $\frac M4<|s|<\frac{3M}4$.
+
+For small degrees a smaller mesh is enough. Table~\ref{tab:critical} shows this for the inequality \eqref{eq:simple}
+and for $n$ equally spaced zeros. For $n=2$ and zeros at distance $d$ the difference of the right and the left side of
+\eqref{eq:simple} is smallest in the middle between the zeros, where it is $d^2-14$. So the critical distance is $\sqrt{14}$. The other
+numbers were found numerically. For large $n$ they are close to $4-\frac2{\pi n}$, which is what \eqref{eq:gamma} gives to first order.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lcccccccc}
+\toprule
+number $n$ of zeros & $2$ & $3$ & $4$ & $5$ & $10$ & $20$ & $50$ & $100$\\
+\midrule
+critical distance & $3.7417$ & $3.7946$ & $3.8534$ & $3.8759$ & $3.9380$ & $3.9685$ & $3.9873$ & $3.9936$\\
+$4-2/(\pi n)$ & $3.6817$ & $3.7878$ & $3.8408$ & $3.8727$ & $3.9363$ & $3.9682$ & $3.9873$ & $3.9936$\\
+\bottomrule
+\end{tabular}
+\caption{For $n$ equally spaced zeros at a distance below the critical one, \eqref{eq:simple} fails for some $x$.}
+\label{tab:critical}
+\end{table}
+
+\section{Limits}
+
+\subsection*{The Laguerre inequality}
+For small $s$ we have $P(s)=p(x)^2-s^2\bigl(p'(x)^2-p(x)p''(x)\bigr)+O(s^4)$. If we replace $\lambda,\delta,\gamma$ by
+$\varepsilon\lambda,\varepsilon\delta,\varepsilon\gamma$ and let $\varepsilon\to0$, we therefore get
+\[
+  F_{\varepsilon(\lambda+\gamma),\varepsilon(\delta+\gamma)}(p,x)-F_{\varepsilon\lambda,\varepsilon\delta}(p,x)
+  =2\varepsilon^2\gamma(\delta-\lambda)\bigl(p'(x)^2-p(x)p''(x)\bigr)+O(\varepsilon^4).
+\]
+If the zeros of $p$ are simple, the condition on the mesh is satisfied for all small $\varepsilon$. So in the limit
+Theorem~\ref{thm:main} becomes the Laguerre inequality, first for simple zeros and then, by continuity, for all hyperbolic
+polynomials. The Laguerre inequality says that $P$ is concave at $s=0$. Corollary~\ref{cor:concave} says how far the concavity
+reaches if we know the mesh: up to $|s|=\frac14\mesh(p)$. When two zeros of $p$ come close to each other, nothing but $s=0$ is left.
+
+\subsection*{Entire functions}
+Let $g$ be a real entire function that is not identically zero and is the limit, uniformly on compact subsets of the complex plane, of functions
+$e^{\beta_kx}p_k(x)$ with real $\beta_k$ and hyperbolic polynomials $p_k$ with $\mesh(p_k)\ge M$. The factor $e^{\beta x}$ only multiplies
+$P$ by the constant $e^{2\beta x}$. So the inequalities of Theorems~\ref{thm:main} and~\ref{thm:derivative} and of
+Corollary~\ref{cor:concave} hold for $g$ too, in general without strictness. Golitsyna \cite{Go} described the limits of the
+polynomials with mesh at least $M$. Besides the sine an example is $1/\Gamma(x)=\lim_{N\to\infty}N^{-x}x(x+1)\cdots(x+N)/N!$, with $M=1$.
+So for every real $x$ the function $s\mapsto1/(\Gamma(x-s)\Gamma(x+s))$ is concave for $|s|\le\frac14$.
+
+\section{Programs}
+
+Two programs accompany this paper. They are written in Python, need no other packages, share no code, and run for less than a minute.
+The proofs do not use them. The program \file{verify.py} computes with whole numbers and fractions. It tests Theorem~\ref{thm:main},
+with strictness, for all polynomials with at most four zeros in a small range and for random ones with up to $20$ zeros, and
+Theorem~\ref{thm:derivative} and Corollary~\ref{cor:concave} for random ones. It carries out the replacements of
+Section~\ref{sec:move} and checks after every one of them that the set is separated and that $\Lambda$ has not increased. It also
+finds polynomials for Theorem~\ref{thm:sharp} and confirms Table~\ref{tab:critical} up to an error of $10^{-4}$. The program
+\file{second\_check.py} works with the gamma function in floating point. It tests \eqref{eq:gamma}, \eqref{eq:logG} and
+\eqref{eq:tan}, Lemma~\ref{lem:quotient}, the monotonicity of $K$, the inequality at the end of Section~\ref{sec:progression},
+formula \eqref{eq:sine} and the example of the gamma function.
+
+\section{Open questions}
+
+The Laguerre inequality is the first one of a sequence. For a hyperbolic polynomial $p$ one has
+$P(s)=\sum_{m\ge0}(-1)^mL_m(x)s^{2m}$ with $L_m(x)\ge0$ for all $m$. These are the generalized Laguerre inequalities, see
+\cite{CV,Pa}. In other words, $(-1)^mP^{(2m)}(0)\ge0$ for all $m$. For $m=1$ Corollary~\ref{cor:concave} extends this from $s=0$ to
+$|s|\le\frac14\mesh(p)$. Is it true for every $m\ge1$ that
+\[
+  (-1)^mP^{(2m)}(s)\ge0\qquad\text{for }|s|\le\tfrac14\mesh(p)\,?
+\]
+For the sine there is equality for $|s|=\frac14\mesh(p)$ and all $m$. By Remark~\ref{rem:functional} it would be enough to consider zeros
+in arithmetic progression. A test with $1.7$ million random polynomials with at most ten zeros gave no counterexample for $m\le5$.
+
+For given $\lambda$, $\delta$, $\gamma$ and $n$, what is the smallest number $M_n$ such that the inequality in Conjecture~\ref{conj} holds for all
+hyperbolic polynomials of degree $n$ with mesh at least $M_n$? For \eqref{eq:simple} the numbers in
+Table~\ref{tab:critical} are lower bounds for $M_n$. Are they equal to it?
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes full responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{BKS1}
+P. Br\"and\'en, I. Krasikov, and B. Shapiro, Elements of P\'olya-Schur theory in finite difference setting, preprint, version 1, 13
+April 2012. \href{https://arxiv.org/abs/1204.2963v1}{arXiv:1204.2963v1}.
+
+\bibitem{BKS}
+P. Br\"and\'en, I. Krasikov, and B. Shapiro, Elements of P\'olya-Schur theory in the finite difference setting, \emph{Proc. Amer. Math.
+Soc.} \textbf{144} (2016), 4831-4843. \href{https://doi.org/10.1090/proc/13115}{doi:10.1090/proc/13115}.
+
+\bibitem{CC}
+M. Chasse and G. Csordas, Discrete analogues of the Laguerre inequalities and a conjecture of I. Krasikov, \emph{Ann. Sci. Math.
+Qu\'ebec} \textbf{36} (2012), 77-91. \href{https://arxiv.org/abs/1005.5186}{arXiv:1005.5186}.
+
+\bibitem{CV}
+G. Csordas and A. Vishnyakova, The generalized Laguerre inequalities and functions in the Laguerre-P\'olya class, \emph{Cent. Eur. J.
+Math.} \textbf{11} (2013), 1643-1650. \href{https://doi.org/10.2478/s11533-013-0269-x}{doi:10.2478/s11533-013-0269-x}.
+
+\bibitem{DS}
+K. Dilcher and K. B. Stolarsky, Zeros of the Wronskian of a polynomial, \emph{J. Math. Anal. Appl.} \textbf{162} (1991), 430-451.
+\href{https://doi.org/10.1016/0022-247X(91)90160-2}{doi:10.1016/0022-247X(91)90160-2}.
+
+\bibitem{Go}
+M. Golitsyna, Analytic closure of sets of real hyperbolic polynomials with separated roots, \emph{Eur. J. Math.} \textbf{1} (2015),
+641-653. \href{https://doi.org/10.1007/s40879-015-0047-3}{doi:10.1007/s40879-015-0047-3}.
+
+\bibitem{Kr}
+I. Krasikov, Discrete analogues of the Laguerre inequality, \emph{Anal. Appl. (Singap.)} \textbf{1} (2003), 189-197.
+\href{https://doi.org/10.1142/S0219530503000120}{doi:10.1142/S0219530503000120},
+\href{https://arxiv.org/abs/math/0204098}{arXiv:math/0204098}.
+
+\bibitem{LR}
+J. Leake and N. Ryder, Connecting the $q$-multiplicative convolution and the finite difference convolution, \emph{Adv. Math.}
+\textbf{374} (2020), 107334. \href{https://doi.org/10.1016/j.aim.2020.107334}{doi:10.1016/j.aim.2020.107334}.
+
+\bibitem{Lo}
+C. D. Long, Discrete multiplier sequences of infinite support and a finite counterexample, preprint, 24 December 2026.
+\href{https://hexagonmath.org/abs/2612.06998}{hexagon:2612.06998}.
+
+\bibitem{Pa}
+M. L. Patrick, Extensions of inequalities of the Laguerre and Tur\'an type, \emph{Pacific J. Math.} \textbf{44} (1973), 675-682.
+\href{https://doi.org/10.2140/pjm.1973.44.675}{doi:10.2140/pjm.1973.44.675}.
+
+\end{thebibliography}
+
+\end{document}
