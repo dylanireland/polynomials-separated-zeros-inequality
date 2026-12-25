@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.07625](https://hexagonmath.org/2612.07625).
 
 In April 2012 P. Brändén, I. Krasikov and B. Shapiro conjectured an inequality for polynomials whose zeros are
 real numbers with a minimum distance from each other [1]. The paper in this repository, [paper.tex](paper.tex),
