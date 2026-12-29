@@ -67,7 +67,7 @@ inequality if the distances are a little smaller.
     python3 second_check.py
 
 This takes a few seconds and shares no code with the first program. It tests the formulas with the gamma function
-that the end of the proof uses. Both programs run on GitHub after every change.
+that the end of the proof uses.
 
 The programs only test examples. That the statement holds for all polynomials rests on the proof.
 
