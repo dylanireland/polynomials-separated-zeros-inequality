@@ -205,7 +205,8 @@ the integrand is positive.
 \end{proof}
 
 Conversely, Theorem~\ref{thm:main} gives \eqref{eq:derivative} back. For $u\le v$ and small $\gamma>0$ it says that
-$P(u+\gamma)-P(u)\ge P(v+\gamma)-P(v)$ if $2(u+v+\gamma)\le\mesh(p)$. Divide by $\gamma$ and let $\gamma\to0$.
+$P(u+\gamma)-P(u)\ge P(v+\gamma)-P(v)$ if $2(u+v+\gamma)\le\mesh(p)$. Divide by $\gamma$ and let $\gamma\to0$. This gives
+\eqref{eq:derivative} for $u+v<\frac12\mesh(p)$, and the case of equality follows by continuity in $u$ and $v$.
 
 \section{Moving the zeros}\label{sec:move}
 
@@ -442,11 +443,16 @@ $|s|\le\frac14\mesh(p)$. Is it true for every $m\ge1$ that
   (-1)^mP^{(2m)}(s)\ge0\qquad\text{for }|s|\le\tfrac14\mesh(p)\,?
 \]
 For the sine there is equality for $|s|=\frac14\mesh(p)$ and all $m$. By Remark~\ref{rem:functional} it would be enough to consider zeros
-in arithmetic progression. A test with $1.7$ million random polynomials with at most ten zeros gave no counterexample for $m\le5$.
+in arithmetic progression. A test with $20000$ random polynomials with at most nine zeros, the last step of \file{verify.py}, gave no
+counterexample for $m\le5$.
 
 For given $\lambda$, $\delta$, $\gamma$ and $n$, what is the smallest number $M_n$ such that the inequality in Conjecture~\ref{conj} holds for all
 hyperbolic polynomials of degree $n$ with mesh at least $M_n$? For \eqref{eq:simple} the numbers in
 Table~\ref{tab:critical} are lower bounds for $M_n$. Are they equal to it?
+
+After the first version of this paper both questions were taken up. Senge \cite{Se} gives a proof that the answer to the first one is yes
+for all $m$, and Meng \cite{Me} gives a proof that for \eqref{eq:simple} equally spaced zeros determine $M_n$ for every $n$. We have not checked
+these proofs.
 
 \subsection*{Acknowledgments}
 The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes full responsibility for the contents.
@@ -491,9 +497,17 @@ J. Leake and N. Ryder, Connecting the $q$-multiplicative convolution and the fin
 C. D. Long, Discrete multiplier sequences of infinite support and a finite counterexample, preprint, 24 December 2026.
 \href{https://hexagonmath.org/abs/2612.06998}{hexagon:2612.06998}.
 
+\bibitem{Me}
+Z. Meng, Equally spaced zeros determine the sharp mesh in a four-point Laguerre inequality, preprint, 27 December 2026.
+\href{https://hexagonmath.org/2612.09177v1}{hexagon:2612.09177v1}.
+
 \bibitem{Pa}
 M. L. Patrick, Extensions of inequalities of the Laguerre and Tur\'an type, \emph{Pacific J. Math.} \textbf{44} (1973), 675-682.
 \href{https://doi.org/10.2140/pjm.1973.44.675}{doi:10.2140/pjm.1973.44.675}.
+
+\bibitem{Se}
+S. Senge, Laguerre inequalities of all orders away from the diagonal, preprint, 29 December 2026.
+\href{https://hexagonmath.org/2612.11391v1}{hexagon:2612.11391v1}.
 
 \end{thebibliography}
 
