@@ -84,8 +84,10 @@ How the work was made is stated in the Acknowledgments of the paper.
 
 P being concave is a statement about its second derivative. Do the fourth, sixth, eighth, ... derivative have the
 sign that they have for the cosine, for the same range of s? In a test with 20000 random polynomials (the last step of
-verify.py) there was no exception. After the first version of this paper S. Senge gave a proof that the answer is yes
-([hexagon:2612.11391](https://hexagonmath.org/2612.11391v1)). We have not checked it.
+verify.py) there was no exception. After the first version of this paper S. Senge proved that the answer is yes
+([hexagon:2612.11391](https://hexagonmath.org/2612.11391v1)). The paper also asked whether equally spaced zeros give the
+smallest sufficient distance for polynomials of a given degree. Z. Meng proved that they do
+([hexagon:2612.09177](https://hexagonmath.org/2612.09177v1)).
 
 ## References
 
